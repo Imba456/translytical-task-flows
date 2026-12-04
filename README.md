@@ -1,2 +1,62 @@
 # translytical-task-flows
-Fabric Translytical Task flows are a Microsoft feature that allows us to connect Data Functions to Power BI Reports. This repo contains examples of these data functions and reports showcased at the London Fabric Usergroup in Nov 2026
+
+Fabric Translytical Task flows are a Microsoft feature that allows us to connect User Data Functions to Power BI Reports. This repo contains examples of these data functions and reports showcased at the London Fabric Usergroup in Nov 2026.
+
+## How to implement them in your own Fabric workspace
+
+The python scripts (user data function) are shared in this repo, in order to link utilise them in your own Fabric workspace you need to create a user data function and setup the relevant connections (additional python libraries, dependencies and database connections).
+
+Below is an outline, plan, report screenshot for each of the functions highlighting relevant connections and setup within the Power BI reports. Feel free to use implement and/or alter it for your own usecase.
+
+### 1. the fundamentals
+
+Report & plan examples
+
+![alt text](assets/1-fundemantals.png)
+
+![alt text](assets/1-fundemantals-cont-plan.png)
+
+![alt text](assets/1-fundemantals-cont.png)
+
+create a new data function, add the code from this repo
+
+no requires connections
+public libraries: 
+- fabric-user-data-functions version ~=1.0
+
+In the Power BI report:
+both functions require an input slicers set to text
+
+the button action is set to data function
+- hello_fabric: name > link to input slicer
+- howOld: How old are you? > link to input slicer
+
+![alt text](assets/1-fundemantals-report-action.png)
+
+### 2. Gantt Milestones
+
+Report & plan examples
+
+![alt text](assets/2-gantt-milestones-plan.png)
+
+![alt text](assets/2-gantt-milestones.png)
+
+create a new data function, add the code from this repo
+
+required connections:
+- database connection, note down the alias and place it in the above code
+public libraries: 
+- fabric-user-data-functions version ~=1.0
+- datetime version 6.0
+
+In the Power BI report:
+an input slicers set submit the milestone text
+
+the button action is set to data function
+- capture_milestone: CaseID > link a measure: 
+    Selected Case = 
+        SELECTEDVALUE(TableName[CaseID],-1)
+- capture_milestone: milestone > link to input slicer
+
+![alt text](assets/2-gantt-milestones-report-action.png)
+
