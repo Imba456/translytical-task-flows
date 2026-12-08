@@ -29,7 +29,7 @@ def capture_milestone(sqlDB: fn.FabricSqlConnection, myContext: fn.UserDataFunct
     report_user_id = myContext.executing_user['Oid']
     report_datetime = datetime.datetime.now()
 
-    #append milestone into seperate milestone table with incremental ID and capture user details, in the report we only ever display the latest message within the gantt visual, with a full historic picture available through a bookmark show/hide button.
+    #append milestone into seperate milestone table with incremental ID and capture user details, in the report we only ever display the latest message within the gantt visual, with a full historic picture available through a bookmark show/hide button. This table has to be pre-created within a database (in this example I used a SQL database with SQL endpoint within the same Fabric workspace)
     append_milestone = "INSERT INTO [gantt_milestones].[milestones] (date_time, user_id, [user], milestone, CaseID) VALUES (?, ?, ?, ?, ?);"
     cursor.execute(append_milestone, (report_datetime, report_user_id, report_user, milestone, CaseID))
 

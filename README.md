@@ -4,9 +4,9 @@ Fabric Translytical Task flows are a Microsoft feature that allows us to connect
 
 ## How to implement them in your own Fabric workspace
 
-The python scripts (user data function) are shared in this repo, in order to link utilise them in your own Fabric workspace you need to create a user data function and setup the relevant connections (additional python libraries, dependencies and database connections).
+The python scripts (user data function) are shared in this repo, in order to utilise them in your own Fabric workspace you need to create a user data function, setup the relevant connections (additional python libraries, dependencies and database connections) and setup them up in your Power BI reports.
 
-Below is an outline, plan, report screenshot for each of the functions highlighting relevant connections and setup within the Power BI reports. Feel free to use implement and/or alter it for your own usecase.
+Below is an outline, plan and report screenshot for each of the functions highlighting relevant connections and setup within the Power BI reports. Feel free to use implement and/or alter it for your own usecase.
 
 ### 1. the fundamentals
 
@@ -60,3 +60,26 @@ the button action is set to data function
 
 ![alt text](assets/2-gantt-milestones-report-action.png)
 
+### 3. Match the Distribution
+
+Report & plan examples
+
+![alt text](assets/3-match-the-distribution-game-plan.png)
+
+![alt text](assets/3-match-the-distribution-game.png)
+
+create a new data function, add the code from this repo
+
+required connections:
+- database connection, note down the alias and place it in the above code
+public libraries: 
+- fabric-user-data-functions version ~=1.0
+
+In the Power BI report:
+ten input slicers set submit a value for each
+two data sources, one containing the distribution data to match, one to record user inputs.
+
+the button action is set to data function
+- capture_game_input: one through to ten > link each slicer to the relevant number
+
+![alt text](assets/3-match-the-distribution-game-report-action.png)
