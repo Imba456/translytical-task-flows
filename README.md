@@ -125,7 +125,7 @@ Plan, report and diagram examples
 
 ![alt text](assets/5-submit-feedback-and-trigger-words-plan.png.png)
 
-![alt text](assets/5-submit-feedback-and-trigger-words.png)
+![alt text](assets/5-submit-feedback-and-trigger-words.png.png)
 
 ![alt text](assets/5-submit-feedback-and-trigger-words-diagram.png)
 
