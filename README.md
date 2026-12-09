@@ -14,11 +14,11 @@ Sample data sets are provided for the static data for each report, data appended
 
 Report & plan examples
 
-![alt text](assets/1-fundemantals.png)
+<img src="assets/1-fundemantals.png" height="500">
 
-![alt text](assets/1-fundemantals-cont-plan.png)
+<img src="assets/1-fundemantals-cont-plan.png" width="500">
 
-![alt text](assets/1-fundemantals-cont.png)
+<img src="assets/1-fundemantals-cont.png" height="500">
 
 create a new data function, add the code from this repo
 
@@ -33,7 +33,7 @@ the button action is set to data function
 - hello_fabric: name > link to input slicer
 - howOld: How old are you? > link to input slicer
 
-![alt text](assets/1-fundemantals-report-action.png)
+<img src="assets/1-fundemantals-report-action.png" height="350">
 
 ### 2. Gantt Milestones
 
@@ -60,7 +60,7 @@ the button action is set to data function
         SELECTEDVALUE(TableName[CaseID],-1)
 - capture_milestone: milestone > link to input slicer
 
-![alt text](assets/2-gantt-milestones-report-action.png)
+<img src="assets/2-gantt-milestones-report-action.png" height="350">
 
 ### 3. Match the Distribution
 
@@ -84,7 +84,7 @@ two data sources, one containing the distribution data to match, one to record u
 the button action is set to data function
 - capture_game_input: one through to ten > link each slicer to the relevant number
 
-![alt text](assets/3-match-the-distribution-game-report-action.png)
+<img src="assets/3-match-the-distribution-game-report-action.png" height="350">
 
 ### 4. TFL bikepoint
 
@@ -117,7 +117,7 @@ CONCATENATEX(
     ,","
 )
 
-![alt text](assets/4-TFL-bikepoint-report-action.png)
+<img src="assets/4-TFL-bikepoint-report-action.png" height="350">
 
 ### 5. submit feedback & trigger words
 
@@ -155,4 +155,4 @@ Selected Customer =
 SELECTEDVALUE('Churn Model'[Customer.ID],-1)
 - capture_feedback: feedback set to the feedback input slicer
 
-![alt text](assets/5-submit-feedback-and-trigger-words-report-action.png)
+<img src="assets/5-submit-feedback-and-trigger-words-report-action.png" height="350">
