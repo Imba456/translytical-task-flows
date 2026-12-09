@@ -43,7 +43,7 @@ def capture_game_input(
     report_user_id = myContext.executing_user['Oid']
     report_datetime = datetime.datetime.now()
 
-    #append game data into a seperate distr_game table with incremental ID and capture user details, row level security is setup within the report and the workspace so users can only see their own results but can keep playing the game.
+    #append game data into a seperate distr_game table with incremental ID and capture user details, row level security is setup within the report and the workspace so users can only see their own results but can keep playing the game. This table has to be pre-created within a database (in this example I used a SQL database with SQL endpoint within the same Fabric workspace)
     append_game_data = "INSERT INTO [game_records].[distr_game] (date_time, user_id, [user], [1],[2],[3],[4],[5],[6],[7],[8],[9],[10]) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);"
     cursor.execute(append_game_data, (report_datetime, report_user_id, report_user,one,two,three,four,five,six,seven,eight,nine,ten))
 

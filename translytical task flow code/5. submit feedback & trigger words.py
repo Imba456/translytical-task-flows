@@ -59,7 +59,7 @@ def capture_feedback(
     else:
         dadjoke_return.append("no joke requested")
 
-    #append feedback into seperate churn data feedback table with an incremental ID and capture user details
+    #append feedback into seperate churn data feedback table with an incremental ID and capture user details. This table has to be pre-created within a database (in this example I used a SQL database with SQL endpoint within the same Fabric workspace)
     append_feedback = "INSERT INTO [churn_model].[feedback] (date_time, user_id, [user], feedback, CustomerID, dadjoke) VALUES (?, ?, ?, ?, ?, ?);"
     cursor.execute(append_feedback, (feedback_datetime, report_user_id, report_user, feedback, CustomerID, dadjoke))
     
@@ -132,7 +132,7 @@ def capture_feedback(
         emotion = None
         summary = None
 
-    #append feedback sentiment to a seperate table, within the report the table will show a ✓ the indicate feedback has been added and the user will be able to see their feedback and any historical feedback within the tooltip
+    #append feedback sentiment to a seperate table, within the report the table will show a ✓ the indicate feedback has been added and the user will be able to see their feedback and any historical feedback within the tooltip. This table has to be pre-created within a database (in this example I used a SQL database with SQL endpoint within the same Fabric workspace)
     append_feedback_ai = "INSERT INTO [churn_model].[feedback_ai] (feedback, CustomerID, sentiment, sentiment_score, subject, emotion, summary) VALUES (?, ?, ?, ?, ?, ?, ?);"
     cursor.execute(append_feedback_ai, (feedback,CustomerID, sentiment, sentiment_score, subject, emotion, summary))
     
