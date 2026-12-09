@@ -8,6 +8,8 @@ The python scripts (user data function) are shared in this repo, in order to uti
 
 Below is an outline, plan and report screenshot for each of the functions highlighting relevant connections and setup within the Power BI reports. Feel free to use implement and/or alter it for your own usecase.
 
+Sample data sets are provided for the static data for each report, data appended into seperate tables by the data functions are to be setup prior to running these translytical task flows. Sample data is therefore not provided but field names are within each data function and a SQL file is instead provided as a refence.
+
 ### 1. the fundamentals
 
 Report & plan examples
