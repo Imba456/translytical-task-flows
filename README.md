@@ -83,3 +83,74 @@ the button action is set to data function
 - capture_game_input: one through to ten > link each slicer to the relevant number
 
 ![alt text](assets/3-match-the-distribution-game-report-action.png)
+
+### 4. TFL bikepoint
+
+Plan, report and diagram examples
+
+![alt text](assets/4-TFL-bikepoint-plan.png)
+
+![alt text](assets/4-TFL-bikepoint.png)
+
+![alt text](assets/4-TFL-bikepoint-diagram.png)
+
+create a new data function, add the code from this repo
+
+required connections:
+- database connection, note down the alias and place it in the above code
+public libraries: 
+- fabric-user-data-functions version ~=1.0
+- jinja2 version 3.1.6
+- pandas version 3.1.1
+- requests version 2.34.2
+
+In the Power BI report:
+
+the button action is set to data function
+- get_bikepoints: set to DAX calculation that is the concatenated list of the selected bikepoints
+Terminals to Request = 
+CONCATENATEX(
+    VALUES('bikepoint_2026-11-11-2104'[ID])
+    ,'bikepoint_2026-11-11-2104'[ID]
+    ,","
+)
+
+![alt text](assets/4-TFL-bikepoint-report-action.png)
+
+### 5. submit feedback & trigger words
+
+Plan, report and diagram examples
+
+![alt text](assets/5-submit-feedback-and-trigger-words-plan.png.png)
+
+![alt text](assets/5-submit-feedback-and-trigger-words.png)
+
+![alt text](assets/5-submit-feedback-and-trigger-words-diagram.png)
+
+create a new variable library containing:
+- AI_API_KEY
+- AI_API_VERSION
+- AI_API_ENDPOINT
+- REPORT_URL
+- TEAMS_WEBHOOK_URL
+create a new data function, add the code from this repo
+
+required connections:
+- database connection, note down the alias and place it in the above code
+- variable library, created above
+
+public libraries: 
+- fabric-user-data-functions version ~=1.0
+- openai version = 3.51.0
+- requests version 2.34.2
+
+In the Power BI report:
+one input slicer to capture the feedback text.
+
+the button action is set to data function
+- capture_feedback: CustomerID, set to DAX function:
+Selected Customer = 
+SELECTEDVALUE('Churn Model'[Customer.ID],-1)
+- capture_feedback: feedback set to the feedback input slicer
+
+![alt text](assets/5-submit-feedback-and-trigger-words-report-action.png)
